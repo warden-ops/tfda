@@ -11,7 +11,7 @@ var byId=function(id){for(var i=0;i<PRODS.length;i++)if(PRODS[i].id===id)return 
 var catName=function(id){for(var i=0;i<CATS.length;i++)if(CATS[i].id===id)return CATS[i].nom;return'';};
 var minPrice=function(p){if(!p.tailles||!p.tailles.length)return null;return Math.min.apply(null,p.tailles.map(function(t){return t.p;}));};
 var maxPrice=function(p){if(!p.tailles||!p.tailles.length)return null;return Math.max.apply(null,p.tailles.map(function(t){return t.p;}));};
-var priceLabel=function(p){if(p.surDemande)return'Prix sur demande';if(p.montantLibre)return'Montant au choix';var a=minPrice(p),b=maxPrice(p);return(a!==b?'Dès ':'')+money(a);};
+var priceLabel=function(p){if(p.surDemande)return'Prix sur demande';if(p.montantLibre)return'Montant au choix';var a=minPrice(p),b=maxPrice(p);return(a!==b?'À partir de ':'')+money(a);};
 function visuel(p,cls){return'<div class="tf-visuel '+(cls||'')+'"><img src="images/tfda/logos/ecusson.webp" alt="" loading="lazy"><span>'+(p.images[0]==='visuel-ecusson'?'Écusson officiel':'Maquette à venir')+'</span></div>';}
 function media(p,src,alt,cls){if(!src||src.indexOf('visuel')===0)return visuel(p,cls);return'<img src="'+esc(src)+'" alt="'+esc(alt||p.nom)+'" loading="lazy" class="'+(cls||'')+'">';}
 

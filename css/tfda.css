@@ -229,3 +229,58 @@
  .event-card .content-wrapper{padding:28px}
  .event-card .content-wrapper .title{font-size:28px}
 }
+
+/* Cartes « Ce que nous faisons » : même hauteur, photo en fond, sans icône */
+.feature-area.style-1 .row.gy-4 > [class*="col-"]{display:flex}
+.feature-area.style-1 .te-info-card.tf-photo-card{
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background-color:#171715;
+  background-size:cover;
+  background-position:center;
+  isolation:isolate;
+}
+.feature-area.style-1 .te-info-card.tf-photo-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg, rgba(15,15,14,.28) 0%, rgba(15,15,14,.62) 48%, rgba(15,15,14,.86) 100%);
+  z-index:0;
+}
+.feature-area.style-1 .te-info-card.tf-photo-card .te-info-card-inner{position:relative;z-index:1}
+.feature-area.style-1 .tf-photo-spacer{width:85px;height:85px;flex-shrink:0}
+.feature-area.style-1 .tf-photo-rassemblements{background-image:url("../images/tfda/galerie/fb-614032528.webp")}
+.feature-area.style-1 .tf-photo-commemorations{background-image:url("../images/tfda/galerie/site-carre2.webp")}
+.feature-area.style-1 .tf-photo-soutien{background-image:url("../images/tfda/galerie/dscf1021.webp")}
+.feature-area.style-1 .tf-photo-card .content .desc{color:rgba(255,255,255,.88)}
+.feature-area.style-1 .tf-photo-card .te-content-wrapper{flex:1}
+.feature-area.style-1 .tf-photo-card .read-btn{margin-top:auto}
+
+/* Trois engagements : aligner les icônes et les textes à gauche */
+.why-choose-area.style-1 .why-choose-info{align-items:stretch}
+.why-choose-area.style-1 .why-choose-info .te-icon-card{width:100%}
+
+/* Cartes du blogue : même hauteur, lien en bas */
+.te-post-card.style-1{height:100%}
+.te-post-card.style-1 .content-wrapper{display:flex;flex:1;flex-direction:column}
+.te-post-card.style-1 .content{flex:1;height:100%}
+.latest-blog .row > [class*="col-"],
+.blog-area .row > [class*="col-"]{display:flex}
+.blog-area .row > [class*="col-"] > .te-post-card,
+.latest-blog .row > [class*="col-"] > .te-post-card{width:100%}
+.latest-posts-area .row.gy-5 > [class*="col-"]{display:flex}
+.latest-posts-area .te-post-card.style-1{width:100%;height:100%;display:flex;flex-direction:column}
+.latest-posts-area .te-post-card.style-1 .image{flex-shrink:0}
+.latest-posts-area .te-post-card.style-1 .image img{width:100%;height:380px;object-fit:cover}
+.latest-posts-area .te-post-card.style-1 .content-wrapper{display:flex;flex-direction:column;flex:1}
+.latest-posts-area .te-post-card.style-1 .content{flex:1;display:flex;flex-direction:column}
+.latest-posts-area .te-post-card.style-1 .content a.read-btn{margin-top:auto}
+
+/* Vignette du blogue sur l’accueil : remonter les visages au-dessus du panneau */
+.latest-posts-area .image img[src*="dscf1134"]{
+  object-fit:cover !important;
+  object-position:center bottom !important;
+  transform:scale(1.7) !important;
+  transform-origin:center bottom !important;
+}
